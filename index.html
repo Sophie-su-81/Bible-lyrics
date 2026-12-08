@@ -35,8 +35,10 @@ header .divider{width:48px;height:1px;background:rgba(255,255,255,.62);margin:20
 @keyframes dividerIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 header p{font-size:12px;letter-spacing:.08em;color:var(--ink-40);line-height:1.9}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.search{max-width:680px;margin:-8px auto 0;padding:0 16px;animation:fadeUp 1s var(--ease) .15s both}
-.search input{width:100%;padding:13px 18px;font-size:15px;font-family:inherit;color:var(--ink-92);border:1px solid var(--hairline);border-radius:24px;background:rgba(255,255,255,.05);outline:none;transition:border-color .25s var(--ease),background .25s var(--ease);letter-spacing:.02em}
+.search{max-width:680px;margin:-8px auto 0;padding:0 16px;animation:fadeUp 1s var(--ease) .15s both;display:flex;gap:10px;align-items:stretch}
+.search input{flex:1;min-width:0;padding:13px 18px;font-size:15px;font-family:inherit;color:var(--ink-92);border:1px solid var(--hairline);border-radius:24px;background:rgba(255,255,255,.05);outline:none;transition:border-color .25s var(--ease),background .25s var(--ease);letter-spacing:.02em}
+.search .go{flex:none;padding:0 22px;font-size:13px;font-weight:600;letter-spacing:.22em;text-indent:.22em;color:#1a130c;border:none;border-radius:24px;background:var(--gold);cursor:pointer;transition:background .2s var(--ease)}
+.search .go:hover{background:#dbb98a}
 .search input::placeholder{color:rgba(255,255,255,.52)}
 .search input:focus{border-color:var(--gold);background:rgba(255,255,255,.07)}
 .tabs{display:flex;gap:10px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap;padding:0 12px;animation:fadeUp 1s var(--ease) .3s both}
@@ -110,7 +112,7 @@ footer.brandmark .b-en{font-size:10px;letter-spacing:.34em;text-indent:.30em;col
 <div class="divider"></div>
 <p>和合本神版 · KJV ｜ 44主题 · 35典故 · 51意象 ｜ 全书经文检索<br>NLT 因版权仅本地速查台提供</p>
 </header>
-<div class="search"><input id="q" placeholder="输入主题/意象/典故，或经文关键词（多个词用空格分隔，如：爱 永远）"></div>
+<div class="search"><input id="q" placeholder="输入主题/意象/典故，或经文关键词（多个词用空格分隔，如：爱 永远）" autocomplete="off"><button class="go" onclick="doSearch()">搜索</button></div>
 <div class="tabs">
 <button data-tab="theme" class="on">主题</button>
 <button data-tab="scene">典故</button>
@@ -270,6 +272,7 @@ document.querySelectorAll('.tabs button').forEach(b=>{
     if(TAB==='compose'){c.style.display='block';$('#grid').style.display='none';return;}
     c.style.display='none';
     $('#grid').style.display='grid';
+    $('#detail').style.display='none';$('#verses').style.display='none';$('#verses').innerHTML='';
     doSearch();
   };
 });
@@ -312,9 +315,14 @@ async function runCompose(){
   finally{btn.disabled=false;btn.textContent='生成 5 版歌词';}
 }
 let composing=false;
+function ensureSearch(){if(composing)return;doSearch();}
 $('#q').addEventListener('compositionstart',()=>{composing=true;});
 $('#q').addEventListener('compositionend',()=>{composing=false;doSearch();});
+// input 事件 + keyup/delete 兑底：删除已上屏文本时部分浏览器不触发 input
 $('#q').addEventListener('input',(e)=>{if(composing||e.isComposing)return;doSearch();});
+$('#q').addEventListener('keyup',(e)=>{if(composing||e.isComposing)return;if(e.key==='Backspace'||e.key==='Delete')doSearch();});
+// 回车立即搜索（含组字中确认）
+$('#q').addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();composing=false;doSearch();}});
 (async()=>{
   try{
     const r=await fetch('/api/pack');
