@@ -314,15 +314,16 @@ async function runCompose(){
   }catch(e){out.innerHTML='<div class="hint">网络错误：'+esc(e)+'</div>';}
   finally{btn.disabled=false;btn.textContent='生成 5 版歌词';}
 }
+// 交互模式（用户指定）：输入/删除过程一律不自动搜索，只认「搜索」按钮与 Enter。
+// 仅作输入法状态跟踪，Enter 时若仍在组字则交给输入法确认，下一次 Enter 才真正搜索。
 let composing=false;
-function ensureSearch(){if(composing)return;doSearch();}
 $('#q').addEventListener('compositionstart',()=>{composing=true;});
-$('#q').addEventListener('compositionend',()=>{composing=false;doSearch();});
-// input 事件 + keyup/delete 兑底：删除已上屏文本时部分浏览器不触发 input
-$('#q').addEventListener('input',(e)=>{if(composing||e.isComposing)return;doSearch();});
-$('#q').addEventListener('keyup',(e)=>{if(composing||e.isComposing)return;if(e.key==='Backspace'||e.key==='Delete')doSearch();});
-// 回车立即搜索（含组字中确认）
-$('#q').addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();composing=false;doSearch();}});
+$('#q').addEventListener('compositionend',()=>{composing=false;});
+$('#q').addEventListener('keydown',(e)=>{
+  if(e.key!=='Enter')return;
+  if(composing||e.isComposing){composing=false;return;}
+  e.preventDefault();doSearch();
+});
 (async()=>{
   try{
     const r=await fetch('/api/pack');
