@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>圣经经文歌词知识库</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://bible.dailylight.space/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><style>
 :root{
   --bg:#1a130c;
   --gold:#c9a876;
@@ -130,7 +130,7 @@ footer.brandmark .b-en{font-size:10px;letter-spacing:.34em;text-indent:.30em;col
 <div class="form">
 <label>主题 / 构思</label>
 <input id="cTheme" placeholder="如：归家与安息 / 旷野中的等候 / 重新开始">
-<label>已有歌词（可空；填了则做接续，保留韵脚与意象）</label>
+<label>已有歌词（可空；填了则锁定为续写模式：你的原句一字不动，五版为五种续写方向）</label>
 <textarea id="cSeed" placeholder="如：夜再长，晨光已在路上"></textarea>
 <label>语言</label>
 <select id="cLang"><option>中文</option><option>中文＋英文副歌</option><option>English</option></select>
@@ -336,5 +336,6 @@ $('#q').addEventListener('keydown',(e)=>{
   }
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33c3d2185b914130b5889e6718adef51","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
