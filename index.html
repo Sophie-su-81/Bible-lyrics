@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="utf-8">
@@ -101,7 +101,7 @@ footer.brandmark .b-en{font-size:10px;letter-spacing:.34em;text-indent:.30em;col
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(201,168,118,.25);border-radius:6px;border:2px solid #1a130c}
 ::-webkit-scrollbar-thumb:hover{background:rgba(201,168,118,.45)}
-#detail{display:none}#verses{display:none}#loading{text-align:center;color:var(--ink-55);padding:40px;font-size:13px;letter-spacing:.2em}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}.vbtns .copy{flex:1 1 auto}.copy.suno{border-color:rgba(201,168,118,.6);color:#d9b98c}#detail{display:none}#verses{display:none}#loading{text-align:center;color:var(--ink-55);padding:40px;font-size:13px;letter-spacing:.2em}
 </style>
 </head>
 <body>
@@ -192,8 +192,129 @@ function copyRef(btn,ref){
   copyText(`${clean}（${ref}，和合本）`);
   btn.textContent='已复制';setTimeout(()=>btn.textContent='复制引用',1200);
 }
+// ===== 一、经文搜索：引用定位 + 归一化全文检索 =====
+const BOOKS=[["创世记","创","Genesis",50],["出埃及记","出","Exodus",40],["利未记","利","Leviticus",27],["民数记","民","Numbers",36],["申命记","申","Deuteronomy",34],["约书亚记","书","Joshua",24],["士师记","士","Judges",21],["路得记","得","Ruth",4],["撒母耳记上","撒上","1 Samuel",31],["撒母耳记下","撒下","2 Samuel",24],["列王纪上","王上","1 Kings",22],["列王纪下","王下","2 Kings",25],["历代志上","代上","1 Chronicles",29],["历代志下","代下","2 Chronicles",36],["以斯拉记","拉","Ezra",10],["尼希米记","尼","Nehemiah",13],["以斯帖记","斯","Esther",10],["约伯记","伯","Job",42],["诗篇","诗","Psalms",150],["箴言","箴","Proverbs",31],["传道书","传","Ecclesiastes",12],["雅歌","歌","Song of Songs",8],["以赛亚书","赛","Isaiah",66],["耶利米书","耶","Jeremiah",52],["耶利米哀歌","哀","Lamentations",5],["以西结书","结","Ezekiel",48],["但以理书","但","Daniel",12],["何西阿书","何","Hosea",14],["约珥书","珥","Joel",3],["阿摩司书","摩","Amos",9],["俄巴底亚书","俄","Obadiah",1],["约拿书","拿","Jonah",4],["弥迦书","弥","Micah",7],["那鸿书","鸿","Nahum",3],["哈巴谷书","哈","Habakkuk",3],["西番雅书","番","Zephaniah",3],["哈该书","该","Haggai",2],["撒迦利亚书","亚","Zechariah",14],["玛拉基书","玛","Malachi",4],["马太福音","太","Matthew",28],["马可福音","可","Mark",16],["路加福音","路","Luke",24],["约翰福音","约","John",21],["使徒行传","徒","Acts",28],["罗马书","罗","Romans",16],["哥林多前书","林前","1 Corinthians",16],["哥林多后书","林后","2 Corinthians",13],["加拉太书","加","Galatians",6],["以弗所书","弗","Ephesians",6],["腓立比书","腓","Philippians",4],["歌罗西书","西","Colossians",4],["帖撒罗尼迦前书","帖前","1 Thessalonians",5],["帖撒罗尼迦后书","帖后","2 Thessalonians",3],["提摩太前书","提前","1 Timothy",6],["提摩太后书","提后","2 Timothy",4],["提多书","多","Titus",3],["腓利门书","门","Philemon",1],["希伯来书","来","Hebrews",13],["雅各书","雅","James",5],["彼得前书","彼前","1 Peter",5],["彼得后书","彼后","2 Peter",3],["约翰一书","约一","1 John",5],["约翰二书","约二","2 John",1],["约翰三书","约三","3 John",1],["犹大书","犹","Jude",1],["启示录","启","Revelation",22]];
+const EN_SHORT={"gen":0,"ex":1,"lev":2,"num":3,"deu":4,"jos":5,"jdg":6,"rut":7,"1sam":8,"2sam":9,"1ki":10,"2ki":11,"1ch":12,"2ch":13,"ezr":14,"neh":15,"est":16,"job":17,"ps":18,"prov":19,"ecc":20,"sos":21,"isa":22,"jer":23,"lam":24,"ezek":25,"dan":26,"hos":27,"joel":28,"amos":29,"obad":30,"jonah":31,"mic":32,"nah":33,"hab":34,"zeph":35,"hag":36,"zech":37,"mal":38,"matt":39,"mark":40,"luke":41,"john":42,"acts":43,"rom":44,"1cor":45,"2cor":46,"gal":47,"eph":48,"phil":49,"col":50,"1thess":51,"2thess":52,"1tim":53,"2tim":54,"titus":55,"phlm":56,"heb":57,"jas":58,"1pet":59,"2pet":60,"1john":61,"2john":62,"3john":63,"jude":64,"rev":65};
+const ALIAS={};
+BOOKS.forEach((b,i)=>{ALIAS[b[0]]=i;ALIAS[b[1]]=i;ALIAS[b[2].toLowerCase()]=i;});
+for(const k in EN_SHORT)ALIAS[k]=EN_SHORT[k];
+ALIAS["约翰壹书"]=58;ALIAS["约翰贰书"]=59;ALIAS["约翰叁书"]=60;ALIAS["约翰书"]=42;ALIAS["约翰"]=42;ALIAS["psalm"]=18;ALIAS["约翰福音"]=42;
+
+// 全半角 + 繁简常用字 + 标点归一化（检索用，不改动显示文本）
+const T2S={"詩":"诗","經":"经","个":"个","為":"为","發":"发","說":"说","時":"时","來":"来","對":"对","裡":"里","後":"后","見":"见","氣":"气","龍":"龙","風":"风","雲":"云","萬":"万","與":"与","義":"义","愛":"爱","靈":"灵","寶":"宝","聖":"圣","亞":"亚","創":"创","節":"节","節":"节","紀":"纪","詩":"诗","備":"备","無":"无","東":"东","兩":"两","豐":"丰","華":"华","國":"国","個":"个","體":"体","現":"现","環":"环","燈":"灯","爐":"炉","穀":"谷","審":"审","義":"义","舊":"旧","紀":"纪","獻":"献","約":"约","處":"处","虧":"亏","靈":"灵","紀":"纪"};
+const FW={"０":"0","１":"1","２":"2","３":"3","４":"4","５":"5","６":"6","７":"7","８":"8","９":"9","Ａ":"A","Ｂ":"B","Ｃ":"C","Ｄ":"D","Ｅ":"E","Ｆ":"F","Ｇ":"G","Ｈ":"H","Ｉ":"I","Ｊ":"J","Ｋ":"K","Ｌ":"L","Ｍ":"M","Ｎ":"N","Ｏ":"O","Ｐ":"P","Ｑ":"Q","Ｒ":"R","Ｓ":"S","Ｔ":"T","Ｕ":"U","Ｖ":"V","Ｗ":"W","Ｘ":"X","Ｙ":"Y","Ｚ":"Z","ａ":"a","ｂ":"b","ｃ":"c","ｄ":"d","ｅ":"e","ｆ":"f","ｇ":"g","ｈ":"h","ｉ":"i","ｊ":"j","ｋ":"k","ｌ":"l","ｍ":"m","ｎ":"n","ｏ":"o","ｐ":"p","ｑ":"q","ｒ":"r","ｓ":"s","ｔ":"t","ｕ":"u","ｖ":"v","ｗ":"w","ｘ":"x","ｙ":"y","ｚ":"z","：":":","，":",","；":";","！":"!","？":"?","（":"(","）":")","　":" "};
+function normQ(s){
+  s=String(s||"");
+  let out="";
+  for(const ch of s){ out+=FW[ch]||ch; }
+  out=out.replace(/[，。！？；：、""''（）《》【】…—–·,.!?;:'"()\[\]{}<>~`]/g,"");
+  out=out.replace(/[\s]+/g," ").toLowerCase();
+  for(const k in T2S)out=out.split(k).join(T2S[k]);
+  return out.trim();
+}
+function normVerse(t){ return normQ(t); }
+function cnNum(s){
+  if(/^\d+$/.test(s))return parseInt(s,10);
+  const dig={零:0,〇:0,一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+  if(/^[零〇一二三四五六七八九十百]+$/.test(s)){
+    if(s==="十")return 10;
+    let n=0;
+    if(s.includes("百")){const p=s.indexOf("百");n+=(p===0?1:cnNum(s.slice(0,p)))*100;s=s.slice(p+1)||"";}
+    if(s.includes("十")){const p=s.indexOf("十");n+=(p===0?1:cnNum(s.slice(0,p)))*10;s=s.slice(p+1)||"";}
+    if(s)n+=dig[s];
+    return n;
+  }
+  return NaN;
+}
+// 解析引用：返回 {b,c,v1,v2} | {err} | null
+function parseRef(raw){
+  let s=String(raw||"").trim();
+  if(!s)return null;
+  let out="";
+  for(const ch of s){out+=FW[ch]||ch;}
+  s=out.replace(/\s+/g,"").toLowerCase();
+  for(const k in T2S)s=s.split(k).join(T2S[k]);
+  s=s.replace(/[，。！？；：、""''（）《》【】…—–·]+$/,"");
+  if(!s)return null;
+  if(/[-–—~至到][0-9０-９一二三四五六七八九十百零〇]+[：:]/.test(s))return{err:"暂不支持跨章范围（如 诗23:5-24:1），请分别检索两章"};
+  const NUM="[0-9０-９一二三四五六七八九十百零〇]+";
+  const m=s.match(new RegExp("^("+Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join("|")+")(第)?("+NUM+")(篇|章)?[：:]*(?:第)?("+NUM+")?(?:第?[节篇章])?([-–—~至到](?:第)?("+NUM+")(?:第?[节篇章])?)?$"));
+  if(!m){
+    const m2=s.match(new RegExp("^("+Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join("|")+")(第)?("+NUM+")(篇|章)?$"));
+    if(m2){const b=ALIAS[m2[1]];if(b==null)return{err:"未找到书卷「"+m2[1]+"」，试试：诗23:1 或 诗篇 23:1"};return checkRef({b,c:cnNum(m2[3]),v1:0,v2:0});}
+    return null;
+  }
+  if(/[-–—~至到][0-9０-９一二三四五六七八九十百零〇]+[：:]/.test(s))return{err:"暂不支持跨章范围（如 诗23:5-24:1），请分别检索两章"};
+  const b=ALIAS[m[1]];
+  if(b==null)return{err:"未找到书卷「"+m[1]+"」，试试：诗23:1 或 诗篇 23:1"};
+  const c=cnNum(m[3]);
+  if(m[5]){const v1=cnNum(m[5]);let v2=0;
+    if(m[6]){v2=cnNum(m[7]);
+      if(v2<v1)return{err:"起节大于止节（如 诗23:5-2），请输入如 诗23:1-3"};
+    }
+    return checkRef({b,c,v1,v2});
+  }
+  return checkRef({b,c,v1:0,v2:0});
+}
+// 越界/无效引用校验（对照索引）
+function checkRef(r){
+  const maxC=BOOKS[r.b][3];
+  if(r.c>maxC)return{err:"「"+bookName(r.b)+"」共 "+maxC+" 章，"+r.c+" 章不存在（示例：诗23:1 或 创1:1）"};
+  if(r.v1>0){
+    const vs=(VIDX||vidx()).vc[r.b+":"+r.c]||[];
+    const maxV=vs.length?vs[vs.length-1]:0;
+    if(r.v1>maxV)return{err:"「"+bookName(r.b)+" "+r.c+" 章」共 "+maxV+" 节，"+r.v1+" 节不存在（示例：诗23:1）"};
+  }
+  return r;
+}
+// 懒建经文索引（首次检索时构建一次，避免重复转换）
+let VIDX=null;
+function vidx(){
+  if(VIDX)return VIDX;
+  VIDX={list:[],vc:{}};
+  for(const [ref,text] of VERSES){
+    const m=ref.match(/^(.+?)(\d+):(\d+)$/);
+    if(!m)continue;
+    const b=ALIAS[m[1]];
+    if(b==null)continue;
+    const c=parseInt(m[2],10),v=parseInt(m[3],10);
+    VIDX.list.push({b,c,v,ref,norm:normVerse(text)});
+    const k=b+":"+c;(VIDX.vc[k]=VIDX.vc[k]||[]).push(v);
+  }
+  return VIDX;
+}
+function bookName(b){return BOOKS[b][0];}
+function activateVerseTab(){
+  TAB="verse";
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==="verse"));
+}
+function showVerseError(msg){
+  activateVerseTab();
+  $('#grid').style.display='none';$('#detail').style.display='none';$('#verses').style.display='block';
+  $('#verses').innerHTML=`<h2>经文检索</h2><div class="hint">${esc(msg)}<br>示例：诗23:1（单节）、诗篇 23（整章）、诗23:1-3（多节）、牧者 缺乏（全文）</div>`;
+}
+function buildRefHits(r){
+  const byRef={};for(const [ref,t] of VERSES)byRef[ref]=t;
+  vHits=[];
+  for(const it of vidx().list){
+    if(it.b!==r.b||it.c!==r.c)continue;
+    if(r.v1===0||(it.v>=r.v1&&it.v<=(r.v2||r.v1)))vHits.push([it.ref,byRef[it.ref]||""]);
+  }
+}
+function buildTextHits(q){
+  vHits=[];
+  const words=normQ(q).split(/\s+/).filter(Boolean);
+  if(words.length===0){vHits=null;return;} // 纯标点/空白
+  for(const it of vidx().list){
+    if(words.every(w=>it.norm.includes(w)))vHits.push([it.ref,VERSES.find(x=>x[0]===it.ref)?.[1]||""]);
+  }
+}
+function refLabel(r){
+  const base=bookName(r.b)+" "+r.c;
+  return r.v1===0?base:(r.v2?base+":"+r.v1+"-"+r.v2:base+":"+r.v1);
+}
 function bookOf(ref){return ref.replace(/\d+:\d+$/, '');}
-let vHits=[], vShown=0, vKey='', vExpanded=new Set();
+let vHits=[], vShown=0, vKey='', vExpanded=new Set(), vMode='text';
 function toggleBook(btn){
   const g=btn.closest('.bookgroup'); const bk=g.getAttribute('data-book');
   const rest=+g.getAttribute('data-rest');
@@ -225,19 +346,21 @@ function renderVerseBody(sliced){
   return body;
 }
 const V_PAGE=100;
-function searchVerses(k, more){
+function searchVerses(rawQuery, more){
   $('#grid').style.display='none';$('#detail').style.display='none';$('#verses').style.display='block';
   if(!more){
-    vKey=k; vShown=0; vHits=[]; vExpanded=new Set();
-    const words=k.trim().split(/\s+/).filter(Boolean);
-    if(words.length===0){$('#verses').innerHTML='';return;}
-    for(const [ref,text] of VERSES){ if(words.every(w=>text.includes(w))) vHits.push([ref,text]); }
+    vKey=rawQuery; vShown=0; vHits=[]; vExpanded=new Set();
+    const ref=parseRef(rawQuery);
+    if(ref&&ref.err){showVerseError(ref.err);return;}
+    if(ref){buildRefHits(ref);vMode="ref";}
+    else{buildTextHits(rawQuery);vMode="text";if(vHits===null){showVerseError("请输入经文关键词或章节引用（如：诗23:1、诗篇 23、牧者 缺乏）");return;}}
   }
   vShown=Math.min(vShown+V_PAGE, vHits.length);
   const total=vHits.length;
-  let html=`<h2>经文检索：“${vKey}” <small style="color:#6b7a88">共 ${total} 处，已显示 ${vShown} 处</small></h2>`;
+  const label=vMode==="ref"?refLabel(parseRef(vKey)||{b:0,c:0,v1:0,v2:0}):vKey;
+  let html=`<h2>经文检索：${esc(label)} <small style="color:#6b7a88">共 ${total} 处，已显示 ${vShown} 处</small></h2>`;
   if(total===0){
-    html+='<div class="hint">无命中，试试其他关键词（多个关键词用空格分隔，如：爱 永远）</div>';
+    html+='<div class="hint">无命中。可试章节引用（如 诗23:1）或缩短关键词（如：牧者）</div>';
     $('#verses').innerHTML=html;return;
   }
   const body=renderVerseBody(vHits.slice(0,vShown));
@@ -246,7 +369,7 @@ function searchVerses(k, more){
     html+=`<div style="text-align:center;margin:18px 0"><button class="copy" style="float:none" id="moreBtn">加载更多（还有 ${total-vShown} 处）</button></div>`;
   }else if(total>V_PAGE){
     html+=`<div class="hint">已显示全部 ${total} 处</div>`;
-  }else if(total>50){
+  }else if(total>50&&vMode==="text"){
     html+=`<div class="hint">结果较多时，可用空格分隔多个关键词精确缩小（如：爱 永远）</div>`;
   }
   $('#verses').innerHTML=html;
@@ -255,13 +378,21 @@ function searchVerses(k, more){
 }
 function doSearch(){
   if(TAB==='compose')return;
-  const k=norm($('#q').value);
-  if(TAB==='verse'){if($('#q').value)searchVerses($('#q').value);return;}
-  const items=itemData(TAB);
+  const raw=$('#q').value.trim();
+  if(!raw){
+    if(TAB==='verse'){$('#verses').innerHTML='';vHits=[];}
+    else renderGrid(DATA?itemData(TAB):[]);
+    return;
+  }
+  const ref=parseRef(raw);
+  if(ref&&!ref.err){if(TAB!=='verse')activateVerseTab();searchVerses(raw,false);return;} // 引用直达（任意页签）
+  if(TAB==='verse'){searchVerses(raw,false);return;}
+  const k=norm(raw);
+  const items=DATA?itemData(TAB):[];
   if(!k){renderGrid(items);return;}
   const scored=items.map(it=>({it,s:matchScore(it,k)})).filter(x=>x.s<9).sort((a,b)=>a.s-b.s);
   renderGrid(scored.map(x=>x.it));
-  if(!scored.length&&$('#q').value){searchVerses($('#q').value);}
+  if(!scored.length&&$('#q').value){searchVerses(raw,false);}
 }
 document.querySelectorAll('.tabs button').forEach(b=>{
   b.onclick=()=>{
@@ -277,15 +408,63 @@ document.querySelectorAll('.tabs button').forEach(b=>{
   };
 });
 
+// ===== 二、Suno 专用复制 =====
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+const LYRIC_KEYS={verse1:1,verse2:1,verse3:1,verse4:1,chorus:1,bridge:1,'pre-chorus':1,'post-chorus':1,'final-chorus':1,intro:1,outro:1,interlude:1};
+const LAB_CN={verse1:'主歌 1',verse2:'主歌 2',verse3:'主歌 3',verse4:'主歌 4',chorus:'副歌','pre-chorus':'预副歌','post-chorus':'副歌后段','final-chorus':'最终副歌',bridge:'桥段',intro:'前奏',outro:'尾声',interlude:'间奏'};
+const SUNO_TAG={'主歌 1':'[Verse 1]','主歌 2':'[Verse 2]','主歌 3':'[Verse 3]','主歌 4':'[Verse 4]','主歌':'[Verse]','副歌':'[Chorus]','预副歌':'[Pre-Chorus]','副歌后段':'[Post-Chorus]','最终副歌':'[Final Chorus]','桥段':'[Bridge]','前奏':'[Intro]','尾声':'[Outro]','间奏':'[Interlude]'};
+// 仅取歌词段落（排除参考依据/说明）
+function lyricSections(vEl){
+  const labOf=s=>{const l=s.querySelector('.lab');return l?l.textContent.trim():'';};
+  return [...vEl.querySelectorAll('.section')].filter(s=>{
+    const t=labOf(s);
+    if(t==='参考依据')return false;
+    return !!LYRIC_KEYS[Object.keys(LAB_CN).find(k=>LAB_CN[k]===t)] || /^(主歌|副歌|桥段|预副歌|副歌后段|最终副歌|前奏|尾声|间奏)/.test(t);
+  }).map(s=>({label:labOf(s),text:s.querySelector('.txt')?s.querySelector('.txt').textContent:''}));
+}
+function plainLyrics(vEl){
+  const secs=lyricSections(vEl);
+  const head=[vEl.querySelector('h3'),vEl.querySelector('.title')].map(e=>e?e.textContent.trim():'').filter(Boolean);
+  return [...head,...secs.flatMap(s=>[s.label,s.text])].filter(Boolean).join('\n');
+}
+function sunoLyrics(vEl){
+  const secs=lyricSections(vEl);
+  const parts=[];
+  for(const s of secs){
+    let tag=SUNO_TAG[s.label]||'';
+    let body=s.text.replace(/\s+$/,'');
+    if(tag&&!/^\[/.test(body))parts.push(tag+'\n'+body);
+    else if(tag)parts.push(body); // 已有方括号，不重复加
+    else parts.push(body); // 未知段落不丢正文
+    parts.push('');
+  }
+  return parts.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function copyWithFallback(text,btn,ok,restore){
+  const fallback=()=>{
+    const box=document.createElement('div');
+    box.style.cssText='margin-top:10px';
+    box.innerHTML='<div class="hint" style="text-align:left">浏览器限制自动复制，请手动选择复制：</div>';
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.cssText='width:100%;min-height:120px;background:rgba(255,255,255,.06);color:#eee;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px;font-family:inherit;font-size:13px';
+    ta.onfocus=()=>{ta.select();};
+    box.appendChild(ta);btn.closest('.version').appendChild(box);
+    btn.style.display='none';
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>{btn.textContent=ok;setTimeout(()=>{btn.textContent=restore;},2000);}).catch(fallback);
+  }else fallback();
+}
 function renderVersions(list, material){
   const out=document.getElementById('cOut');
-  const lab={verse1:'主歌 1',chorus:'副歌',verse2:'主歌 2',bridge:'桥段'};
   out.innerHTML = `<div class="hint">参考素材：${(material||[]).join('、')||'—'}</div>` + (list||[]).map((v,i)=>{
-    const ly=Object.entries(v.lyrics||{}).filter(([k,t])=>t&&String(t).trim()).map(([k,t])=>`<div class="section"><div class="lab">${lab[k]||k}</div><div class="txt">${esc(t)}</div></div>`).join('');
+    const ly=Object.entries(v.lyrics||{}).filter(([k,t])=>t&&String(t).trim()).map(([k,t])=>`<div class="section"><div class="lab">${LAB_CN[k]||k}</div><div class="txt">${esc(t)}</div></div>`).join('');
     const anchors=(v.anchors||[]).map(a=>`<div class="anchor"><b>${a.type||'经文'}</b>｜${a.ref}：${a.usage||''}${a.text?' <span style="color:#6b7a88">（'+esc(String(a.text)).slice(0,60)+'）</span>':''}</div>`).join('');
     const tech=(v.techniques||[]).map(t=>`<span class="tech">${esc(t)}</span>`).join('');
-    return `<div class="version"><button class="copy" onclick="copySong(this)">复制整首</button>
+    return `<div class="version"><div class="vbtns">
+      <button class="copy" onclick="copySong(this)">复制整首</button>
+      <button class="copy suno" onclick="copyToSuno(this)">复制至 Suno</button>
+      </div>
       <h3>${esc(v.label||('版本 '+(i+1)))}</h3><div class="title">${esc(v.title||'')}</div>
       ${ly}${anchors?`<div class="section"><div class="lab">参考依据</div>${anchors}</div>`:''}
       ${tech?`<div style="margin-top:8px">${tech}</div>`:''}
@@ -295,8 +474,15 @@ function renderVersions(list, material){
 }
 function copySong(btn){
   const v=btn.closest('.version');
-  const text=[...v.querySelectorAll('h3,.title,.section .lab,.section .txt')].map(e=>e.textContent.trim()).filter(Boolean).join('\n');
-  copyText(text);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制整首',1200);
+  const text=plainLyrics(v);
+  if(!text.trim()){alert('该版本暂无可复制的歌词');return;}
+  copyWithFallback(text,btn,'已复制','复制整首');
+}
+function copyToSuno(btn){
+  const v=btn.closest('.version');
+  const text=sunoLyrics(v);
+  if(!text.trim()){alert('该版本暂无可复制的歌词');return;}
+  copyWithFallback(text,btn,'已复制（Suno 格式）','复制至 Suno');
 }
 async function runCompose(){
   const theme=document.getElementById('cTheme').value.trim();
