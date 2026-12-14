@@ -1,0 +1,56 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>阅读上下文 · Bible Lyrics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1a130c;color:#f2e6d4;font:16px system-ui,sans-serif}
+#pages{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 30%,#372919,#1a130c 85%);scrollbar-width:thin;scrollbar-color:#624b34 transparent}
+article{margin:auto;max-width:690px;padding:52dvh 16px}
+p{display:flex;align-items:baseline;margin:4px 0;padding:12px 14px;font-size:clamp(17px,4.5vw,20px);line-height:1.95;letter-spacing:.025em;color:#e7dac9}
+sup{flex:none;min-width:32px;font:13px system-ui;color:#c7a675}
+#focus{background:#ffce7821;box-shadow:inset 3px 0 #ecbd76;border-radius:5px 14px 14px 5px}
+#focus p{color:#ffe3a8;font-weight:600}
+header,footer{position:fixed;left:0;right:0;display:flex;justify-content:center;align-items:center;pointer-events:none}
+header{top:0;padding:calc(18px + env(safe-area-inset-top)) 0 36px;background:linear-gradient(#1a130c 45%,transparent);text-align:center}
+small{color:#e6bf86;letter-spacing:.24em;font-size:10px}
+h1{margin:6px 0 0;font:600 20px system-ui}
+footer{bottom:0;padding:30px 0 calc(20px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a130cde)}
+button{pointer-events:auto;background:#35281c;color:#f5dfbd;border:1px solid #b98d5577;cursor:pointer;border-radius:30px;padding:11px 18px;font:14px system-ui}
+#back{position:absolute;left:14px;border:0;background:transparent;padding:10px;color:#f2e4d1}
+@media(max-height:460px){header{padding:6px 0 12px}small{display:none}footer{padding:8px 0}p{line-height:1.5;font-size:15px;padding:6px}}
+</style>
+<div id=pages tabindex=0><article id=chapter></article></div>
+<header><button id=back>‹ 返回</button><div><small>BIBLE LYRICS</small><h1 id=title>阅读上下文</h1></div></header>
+<footer><button id=locate>回到本节</button></footer>
+<script src="verses.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+let last=''
+function center(){
+ const t=el('focus'),p=el('pages');if(!t)return
+ const box=t.getBoundingClientRect()
+ p.scrollTop+=box.top+box.height/2-p.clientHeight/2
+}
+function read(ref){
+ last=ref
+ const match=/^([^0-9]+)(\d+):(\d+)(?:-(\d+))?$/.exec(ref)
+ const chapter=el('chapter')
+ chapter.replaceChildren()
+ const rows=match&&typeof VERSES!=='undefined'?VERSES.filter(([id])=>id.startsWith(match[1]+match[2]+':')):[]
+ const from=Number(match?.[3]),to=Number(match?.[4]||from)
+ if(!rows.length||from<1||to<from||!rows.some(([id])=>id.endsWith(':'+from))||!rows.some(([id])=>id.endsWith(':'+to))){
+ chapter.textContent='暂时找不到这段经文，请返回重试。';el('pages').scrollTop=60;el('locate').hidden=true;return}
+ el('locate').hidden=false
+ el('title').textContent=match[1]+' '+match[2]+':'+from+(to>from?'–'+to:'')
+ document.title=el('title').textContent+' · Bible Lyrics'
+ const group=document.createElement('section');group.id='focus';group.setAttribute('aria-label','所选经文')
+ for(const [id,words] of rows){
+ const num=Number(id.split(':')[1]),p=document.createElement('p'),s=document.createElement('sup')
+ s.textContent=num;p.append(s,document.createTextNode(words))
+ if(num>=from&&num<=to){if(!group.isConnected)chapter.append(group);group.append(p)}else chapter.append(p)
+ }
+ center();requestAnimationFrame(center);document.fonts.ready.then(center)
+}
+function route(){read(new URLSearchParams(location.search).get('ref')||'')}
+el('back').onclick=()=>{if(history.length>1)history.back();else location.href='https://dailylight.space/'}
+el('locate').onclick=center
+onresize=center
+history.scrollRestoration='manual';route();onpageshow=center
+</script></html>

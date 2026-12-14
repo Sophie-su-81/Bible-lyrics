@@ -1,3 +1,21 @@
+# Bible Lyrics · 上下文阅读 v3
+
+[阅读示例](https://bible.dailylight.space/read.html?ref=诗篇23:2) · 2026-12-15
+
+新增独立 read.html，沿用本站完整 verses.js。未调整首页搜索、歌词生成、Suno 复制、Worker 或 D1。Cloudflare 项目 bible-kb-web 继续发布 GitHub main。
+
+## 链接与验收
+
+- 入口为 /read.html?ref= 加 encodeURIComponent 编码的书卷全名与章节。支持诗篇23:2、罗马书5:3-4，单次限同章。Cloudflare 可能将 .html 重定向到无扩展名地址。
+- 打开整章，单节或连续多节作为一个区域居中，高亮对应原文。上下滚动后点「回到本节」重新定位。检查首节、末节、横竖屏和非法引用。返回由浏览器历史恢复来源页。
+- 章节内容由 textContent 输出。每日亮光的短句可能是节选，阅读页以本站原文为准。更新 verses.js 时须保留 VERSES 的 [书卷章:节, 正文] 二元组格式。
+
+## 发布和回滚
+
+功能分支 feature/context-reader-v3 → main。发布前基线 055f7765f9816ab8a4783dfa97a2781b5e61f12e 保存在 rollback/2026-12-15-before-context-v3。如需回滚，先撤回每日亮光的阅读入口，再反向提交本次合并，或临时恢复对应 Cloudflare 构建并同步 GitHub。保留其他改动，勿强推。验证原有经文检索和创作入口。
+
+---
+
 # 圣经经文歌词知识库
 
 [生产站](https://bible.dailylight.space) · 2026-12-15 更新（v2：经文搜索 + Suno 专用复制）
