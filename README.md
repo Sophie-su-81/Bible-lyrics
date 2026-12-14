@@ -2,7 +2,7 @@
 
 [阅读示例](https://bible.dailylight.space/read.html?ref=诗篇23:2) · 2026-12-15
 
-新增独立 read.html，沿用本站完整 verses.js。未调整首页搜索、歌词生成、Suno 复制、Worker 或 D1。Cloudflare 项目 bible-kb-web 继续发布 GitHub main。
+新增独立 read.html，沿用本站完整 verses.js。未调整首页搜索、歌词生成、Suno 复制、Worker 或 D1。Cloudflare 项目 bible-lyrics 继续发布 GitHub main。
 
 ## 链接与验收
 
@@ -12,7 +12,7 @@
 
 ## 发布和回滚
 
-功能分支 feature/context-reader-v3 → main。发布前基线 055f7765f9816ab8a4783dfa97a2781b5e61f12e 保存在 rollback/2026-12-15-before-context-v3。如需回滚，先撤回每日亮光的阅读入口，再反向提交本次合并，或临时恢复对应 Cloudflare 构建并同步 GitHub。保留其他改动，勿强推。验证原有经文检索和创作入口。
+功能分支 feature/context-reader-v3 → main。发布前基线 055f7765f9816ab8a4783dfa97a2781b5e61f12e 保存在 rollback/2026-12-15-before-context-v3。如需回滚，先撤回每日亮光的阅读入口，再反向提交本次合并，或临时恢复对应 Cloudflare 构建（发布前版本 2af1f352）并同步 GitHub。保留其他改动，勿强推。验证原有经文检索和创作入口。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 发布与验收
 
-静态站连 GitHub 自动部署（bible-kb-web）；本次仅 index.html 变更，无需动 Worker 与 D1。
+静态站连 GitHub 自动部署（bible-lyrics）；本次仅 index.html 变更，无需动 Worker 与 D1。
 
 1. 上线后打开 https://bible.dailylight.space ，依次搜索：`诗23:1`、`詩篇第二十三篇第一節`、`Psalm 23:1`、`诗篇第二十三篇`、`诗23:1-3`、`牧者 缺乏`、`诗23:99`、`诗23:5-24:1`，核对命中数与提示语；另试 `Salm 23:1`（无此缩写）应回退到全文检索而非误报书卷。
 2. 在"主题"页签输入 `创1:1`，应直达经文结果且"经文"标签点亮。
@@ -59,4 +59,4 @@
 ## 回滚
 
 前端 v1 原始提交 [005a676](https://github.com/Sophie-su-81/Bible-lyrics/commit/005a676)，v1 备份分支 `rollback/2026-12-15-before-v2`。
-先在 Cloudflare 的 bible-kb-web 部署记录恢复到 005a676 对应构建；或从 rollback 分支取回 index.html 反向提交至 main（不要强推）。Worker 与 D1 本次未动，无需回滚。回滚后检查：44 张主题卡、创作页签生成、`/api/health`。
+先在 Cloudflare 的 bible-lyrics 部署记录恢复到 005a676 对应构建；或从 rollback 分支取回 index.html 反向提交至 main（不要强推）。Worker 与 D1 本次未动，无需回滚。回滚后检查：44 张主题卡、创作页签生成、`/api/health`。
