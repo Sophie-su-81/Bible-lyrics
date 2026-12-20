@@ -1,531 +1,1061 @@
 <!DOCTYPE html>
+
 <html lang="zh">
+
 <head>
+
 <meta charset="utf-8">
+
 <title>圣经经文歌词知识库</title>
+
 <script defer src="/yage-meet-v1.js"></script>
+
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="fonts.css">
-<style id="yage-type-v1">@font-face{font-family:YaGeSerif;font-weight:100 599;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+7942}@font-face{font-family:YaGeSerif;font-weight:600 900;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+7942}html,body,body *,body ::before,body ::after{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}body ::placeholder{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}body ::file-selector-button{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}</style>
+
+
+<style id="yage-type-v1">html,body,body *,body ::before,body ::after{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}body ::placeholder{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}body ::file-selector-button{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif!important}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://bible.dailylight.space/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><style>
+
 :root{
+
   --bg:#191919;
+
   --#D2B77E:#D2B77E;
+
   --#D2B77E-soft:rgba(210,183,126,.75);
+
   --ink-92:rgba(255,255,255,.92);
+
   --ink-75:rgba(255,255,255,.75);
+
   --ink-55:rgba(255,255,255,.55);
+
   --ink-40:rgba(255,255,255,.40);
+
   --surface:rgba(255,255,255,.045);
+
   --surface-hi:rgba(255,255,255,.08);
+
   --hairline:rgba(255,255,255,.12);
+
   --ease:cubic-bezier(.22,1,.36,1);
+
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{background:var(--bg)}
+
 body{font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;background:var(--bg);color:var(--ink-92);min-height:100vh}
+
 /* 暖光晕：顶部径向暖金微光，呼应主站烛光质感 */
+
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(122,90,56,.22) 0%,rgba(122,90,56,.08) 45%,transparent 75%)}
+
 /* 对角扫光（入场一次性） */
+
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 55%,transparent 100%);transform:translateX(-130%);animation:sweep 1.1s var(--ease) .15s forwards}
+
 @keyframes sweep{to{transform:translateX(130%)}}
+
 header,main,.search,.tabs{position:relative;z-index:2}
+
 header{padding:52px 20px 26px;text-align:center;animation:fadeUp 1s var(--ease) both}
+
 header .brand{font-size:12px;letter-spacing:.35em;text-indent:.35em;color:var(--ink-55);margin-bottom:10px}
+
 header .brand-en{font-size:9px;letter-spacing:.34em;text-indent:.30em;color:var(--ink-40);margin-top:4px}
+
 header h1{font-size:clamp(19px,4vw,24px);font-weight:600;letter-spacing:.32em;text-indent:.32em;color:var(--ink-92)}
+
 header .divider{width:48px;height:1px;background:rgba(255,255,255,.62);margin:20px auto 14px;transform-origin:center;animation:dividerIn .9s var(--ease) .3s both}
+
 @keyframes dividerIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+
 header p{font-size:12px;letter-spacing:.08em;color:var(--ink-40);line-height:1.9}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
 .search{max-width:680px;margin:-8px auto 0;padding:0 16px;animation:fadeUp 1s var(--ease) .15s both;display:flex;gap:10px;align-items:stretch}
+
 .search input{flex:1;min-width:0;padding:13px 18px;font-size:15px;font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;color:var(--ink-92);border:1px solid var(--hairline);border-radius:24px;background:rgba(255,255,255,.05);outline:none;transition:border-color .25s var(--ease),background .25s var(--ease);letter-spacing:.02em}
+
 .search .go{flex:none;padding:0 22px;font-size:13px;font-weight:600;letter-spacing:.22em;text-indent:.22em;color:#191919;border:none;border-radius:24px;background:var(--#D2B77E);cursor:pointer;transition:background .2s var(--ease)}
+
 .search .go:hover{background:#D2B77E}
+
 .search input::placeholder{color:rgba(255,255,255,.52)}
+
 .search input:focus{border-color:var(--#D2B77E);background:rgba(255,255,255,.07)}
+
 .tabs{display:flex;gap:10px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap;padding:0 12px;animation:fadeUp 1s var(--ease) .3s both}
+
 .tabs button{padding:7px 20px;border:1px solid rgba(255,255,255,.20);border-radius:20px;background:transparent;color:rgba(255,255,255,.68);cursor:pointer;font-size:13px;letter-spacing:.12em;transition:all .22s var(--ease)}
+
 .tabs button:hover{color:var(--ink-92);border-color:rgba(255,255,255,.30)}
+
 .tabs button.on{background:rgba(255,255,255,.92);color:#191919;border-color:transparent}
+
 main{max-width:900px;margin:18px auto 40px;padding:0 16px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+
 .card{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease)}
+
 .card:hover{transform:translateY(-2px);background:var(--surface-hi);border-color:rgba(255,255,255,.26)}
+
 .card h3{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink-92)}
+
 .card .en{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-40);margin-top:5px}
+
 .card .n{font-size:11px;color:#D2B77E;margin-top:7px;letter-spacing:.05em}
+
 .detail{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:22px 24px;margin-top:14px}
+
 .detail h2{font-size:16px;letter-spacing:.22em;color:var(--ink-92);font-weight:600}
+
 .detail .en{color:var(--ink-40);font-size:10px;letter-spacing:.2em;margin-top:4px}
+
 .detail .meta{font-size:13px;line-height:1.9;color:var(--ink-75);margin-top:10px}
+
 .detail .meta b{color:var(--#D2B77E);font-weight:600}
+
 .vblock{border-top:1px dotted rgba(255,255,255,.16);margin-top:14px;padding-top:12px}
+
 .vblock .ref{font-weight:600;color:var(--#D2B77E);font-size:13px;letter-spacing:.04em}
+
 .vblock .usage{font-size:12px;color:var(--#D2B77E-soft);margin-left:8px}
+
 .vblock .zh{font-size:14px;line-height:2.1;margin-top:6px;color:var(--ink-92)}
+
 .vblock .enl{font-size:12px;color:var(--ink-55);line-height:1.7;margin-top:3px;font-style:italic}
+
 .copy{float:right;font-size:12px;padding:3px 12px;border:1px solid rgba(255,255,255,.28);color:var(--ink-75);border-radius:14px;background:none;cursor:pointer;letter-spacing:.06em;transition:all .2s var(--ease)}
+
 .copy:hover{background:rgba(255,255,255,.92);color:#191919;border-color:transparent}
+
 .verses-hit{font-size:13px;line-height:1.9;margin-top:8px;color:var(--ink-75)}
+
 .verses-hit .r{color:var(--#D2B77E);font-weight:600}
+
 .bookgroup{margin-top:4px}
+
 .bookhead{margin-top:18px;font-weight:600;color:var(--ink-92);border-left:2px solid var(--#D2B77E-soft);padding-left:10px;font-size:13px;letter-spacing:.1em}
+
 .bookhead .cnt{color:var(--ink-40);font-weight:normal;font-size:11px;margin-left:6px}
+
 .vhidden{display:none}
+
 .btnwrap{text-align:center;margin:8px 0 6px}
+
 .hint{color:var(--ink-40);font-size:12px;margin-top:10px;text-align:center;letter-spacing:.04em;line-height:1.8}
+
 .tag{display:inline-block;font-size:11px;border:1px solid rgba(210,183,126,.35);color:var(--#D2B77E-soft);border-radius:4px;padding:1px 9px;margin:3px 4px 3px 0}
+
 .form{max-width:560px;margin:0 auto}
+
 .form label{display:block;font-size:12px;letter-spacing:.18em;color:var(--ink-55);margin:16px 0 6px}
+
 .form input,.form textarea,.form select{width:100%;padding:11px 14px;border:1px solid var(--hairline);border-radius:8px;font-size:14px;font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;background:rgba(255,255,255,.05);color:var(--ink-92);outline:none;transition:border-color .25s var(--ease)}
+
 .form input:focus,.form textarea:focus,.form select:focus{border-color:var(--#D2B77E)}
+
 .form input::placeholder,.form textarea::placeholder{color:var(--ink-40)}
+
 .form select option{background:#191919;color:#fff}
+
 .form textarea{min-height:80px;resize:vertical}
+
 .btn-primary{display:block;width:100%;margin-top:20px;padding:12px;background:var(--#D2B77E);color:#191919;border:none;border-radius:24px;font-size:14px;font-weight:600;letter-spacing:.22em;text-indent:.22em;cursor:pointer;transition:all .25s var(--ease)}
+
 .btn-primary:hover{background:#D2B77E}
+
 .btn-primary:disabled{opacity:.55;cursor:wait}
+
 .version{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px;margin-top:14px}
+
 .version h3{color:var(--ink-92);font-size:14px;letter-spacing:.14em;font-weight:600}
+
 .version .title{color:var(--#D2B77E);font-size:14px;margin-top:4px;letter-spacing:.08em}
+
 .section{margin-top:12px}
+
 .section .lab{font-size:11px;letter-spacing:.22em;color:var(--ink-55)}
+
 .section .txt{font-size:14px;line-height:2.1;white-space:pre-wrap;color:var(--ink-92);margin-top:4px}
+
 .anchor{font-size:12px;color:var(--ink-75);line-height:1.8;margin-top:8px;padding-left:10px;border-left:2px solid rgba(210,183,126,.45)}
+
 .anchor b{color:var(--#D2B77E)}
+
 .tech{display:inline-block;font-size:11px;border:1px solid rgba(210,183,126,.35);color:var(--#D2B77E-soft);border-radius:4px;padding:1px 9px;margin:3px 4px 0 0}
+
 .rat{font-size:12px;color:var(--ink-55);line-height:1.8;margin-top:8px}
+
 footer.brandmark{text-align:center;padding:44px 0 36px;animation:fadeUp 1s var(--ease) both}
+
 footer.brandmark .b-cn{font-size:13px;letter-spacing:.35em;text-indent:.35em;color:var(--ink-75)}
+
 footer.brandmark .b-en{font-size:10px;letter-spacing:.34em;text-indent:.30em;color:var(--ink-40);margin-top:5px}
+
 ::selection{background:rgba(210,183,126,.35)}
+
 ::-webkit-scrollbar{width:10px}
+
 ::-webkit-scrollbar-track{background:transparent}
+
 ::-webkit-scrollbar-thumb{background:rgba(210,183,126,.25);border-radius:6px;border:2px solid #191919}
+
 ::-webkit-scrollbar-thumb:hover{background:rgba(210,183,126,.45)}
+
 .vbtns{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}.vbtns .copy{flex:1 1 auto}.copy.suno{border-color:rgba(210,183,126,.6);color:#D2B77E}#detail{display:none}#verses{display:none}#loading{text-align:center;color:var(--ink-55);padding:40px;font-size:13px;letter-spacing:.2em}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
+
 <div class="brand">每日亮光 · 圣诗创作</div>
+
 <h1>圣经经文歌词知识库</h1>
+
 <div class="brand-en">BIBLE LYRIC KNOWLEDGE BASE</div>
+
 <div class="divider"></div>
+
 <p>和合本神版 · KJV ｜ 44主题 · 35典故 · 51意象 ｜ 全书经文检索<br>NLT 因版权仅本地速查台提供</p>
+
 </header>
+
 <div class="search"><input id="q" placeholder="输入主题/意象/典故，或经文关键词（多个词用空格分隔，如：爱 永远）" autocomplete="off"><button class="go" onclick="doSearch()">搜索</button></div>
+
 <div class="tabs">
+
 <button data-tab="theme" class="on">主题</button>
+
 <button data-tab="scene">典故</button>
+
 <button data-tab="image">意象</button>
+
 <button data-tab="verse">经文</button>
+
 <button data-tab="compose">创作</button>
+
 </div>
+
 <main>
+
 <div id="loading">数据加载中…</div>
+
 <div id="grid" class="grid" style="display:none"></div>
+
 <div id="detail" class="detail"></div>
+
 <div id="verses" class="detail"></div>
+
 <div id="compose" class="detail" style="display:none">
+
 <h2>歌词创作（5 版 + 依据）</h2>
+
 <div class="form">
+
 <label>主题 / 构思</label>
+
 <input id="cTheme" placeholder="如：归家与安息 / 旷野中的等候 / 重新开始">
+
 <label>已有歌词（可空；填了则锁定为续写模式：你的原句一字不动，五版为五种续写方向）</label>
+
 <textarea id="cSeed" placeholder="如：夜再长，晨光已在路上"></textarea>
+
 <label>语言</label>
+
 <select id="cLang"><option>中文</option><option>中文＋英文副歌</option><option>English</option></select>
+
 <button id="cBtn" class="btn-primary" onclick="runCompose()">生成 5 版歌词</button>
+
 <div class="hint">首次使用需在 Worker 配置 DEEPSEEK_API_KEY；每次生成约 30-60 秒。</div>
+
 </div>
+
 <div id="cOut"></div>
+
 </div>
+
 <footer class="brandmark"><div class="b-cn">每日亮光</div><div class="b-en">Daily Light</div><a href="https://partner.dailylight.space/" style="color:inherit;letter-spacing:.08em;font-size:13px;text-decoration:none;display:inline-block;margin-top:16px">雅歌伙伴</a></footer>
+
 </main>
+
 <script src="verses.js"></script>
+
 <script>
+
 let DATA=null;let TAB='theme';
+
 const $=s=>document.querySelector(s);
+
 function norm(s){return (s||'').toLowerCase().replace(/[\s·\-—_]/g,'');}
+
 function fields(it){return [it.id,it.zh,it.en,...(it.aliases||[]),...(it.refs||[]),...(it.key_verses||[])].map(norm).filter(Boolean);}
+
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;let prev=Array.from({length:n},(_,i)=>i+1);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]!==b[j-1]?1:0));}prev=cur;}return prev[n];}
+
 function matchScore(it,k){
+
   const fs=fields(it);
+
   if(fs.includes(k))return 0;
+
   if(fs.some(f=>f.includes(k)||k.includes(f)))return 1;
+
   if(k.length>=2){for(const f of fs){if(Math.abs(f.length-k.length)<=1&&lev(f,k)<=1)return 2;}}
+
   return 9;
+
 }
+
 function itemData(t){return t==='theme'?DATA.themes:t==='scene'?DATA.scenes:DATA.images;}
+
 function copyText(t){navigator.clipboard.writeText(t).then(()=>{});}
+
 function renderGrid(list){
+
   const g=$('#grid');g.innerHTML='';
+
   list.forEach(it=>{
+
     const d=document.createElement('div');d.className='card';
+
     const n=(it.verses||[]).length;
+
     d.innerHTML=`<h3>${it.zh}</h3><div class="en">${it.en}</div>`+(n?`<div class="n">${n}处经文</div>`:'');
+
     d.onclick=()=>showDetail(it);g.appendChild(d);
+
   });
+
 }
+
 function showDetail(it){
+
   $('#grid').style.display='none';$('#detail').style.display='block';$('#verses').style.display='none';
+
   const es=[];
+
   es.push(`<h2>${it.zh} <small style="font-size:13px;color:#85837C">${it.en}</small></h2>`);
+
   if(it.summary)es.push(`<div class="meta"><b>释义</b>：${it.summary}</div>`);
+
   if(it.theology_note)es.push(`<div class="meta"><b>神学提示</b>：${it.theology_note}</div>`);
+
   if(it.usage)es.push(`<div class="meta"><b>写歌建议</b>：${it.usage}</div>`);
+
   if(it.usage_cn)es.push(`<div class="meta"><b>圣经脉络</b>：${it.usage_cn}</div>`);
+
   if(it.images)es.push(`<div class="meta"><b>意象</b>：${it.images.map(i=>`<span class="tag">${i}</span>`).join('')}</div>`);
+
   if(it.ccm_examples)es.push(`<div class="meta"><b>CCM参考</b>：${it.ccm_examples.join('、')}</div>`);
+
   (it.verses||[]).forEach(v=>{
+
     const safeRef=JSON.stringify(v.ref).replace(/"/g,'&quot;');
+
     es.push(`<div class="vblock"><span class="ref">${v.ref}</span><span class="usage">${v.usage||v.note||''}</span>
+
     <button class="copy" onclick="copyRef(this,${safeRef})">复制引用</button>
+
     <div class="zh">${v.zh}${v.zh.endsWith('。')?'':'。'}</div>
+
     ${v.kjv?`<div class="enl">[KJV] ${v.kjv}</div>`:''}</div>`);
+
   });
+
   $('#detail').innerHTML=es.join('');
+
 }
+
 function copyRef(btn,ref){
+
   const block=btn.closest('.vblock');
+
   const zh=block.querySelector('.zh').textContent;
+
   const clean=zh.endsWith('。')?zh.slice(0,-1):zh;
+
   copyText(`${clean}（${ref}，和合本）`);
+
   btn.textContent='已复制';setTimeout(()=>btn.textContent='复制引用',1200);
+
 }
+
 // ===== 一、经文搜索：引用定位 + 归一化全文检索 =====
+
 const BOOKS=[["创世记","创","Genesis",50],["出埃及记","出","Exodus",40],["利未记","利","Leviticus",27],["民数记","民","Numbers",36],["申命记","申","Deuteronomy",34],["约书亚记","书","Joshua",24],["士师记","士","Judges",21],["路得记","得","Ruth",4],["撒母耳记上","撒上","1 Samuel",31],["撒母耳记下","撒下","2 Samuel",24],["列王纪上","王上","1 Kings",22],["列王纪下","王下","2 Kings",25],["历代志上","代上","1 Chronicles",29],["历代志下","代下","2 Chronicles",36],["以斯拉记","拉","Ezra",10],["尼希米记","尼","Nehemiah",13],["以斯帖记","斯","Esther",10],["约伯记","伯","Job",42],["诗篇","诗","Psalms",150],["箴言","箴","Proverbs",31],["传道书","传","Ecclesiastes",12],["雅歌","歌","Song of Songs",8],["以赛亚书","赛","Isaiah",66],["耶利米书","耶","Jeremiah",52],["耶利米哀歌","哀","Lamentations",5],["以西结书","结","Ezekiel",48],["但以理书","但","Daniel",12],["何西阿书","何","Hosea",14],["约珥书","珥","Joel",3],["阿摩司书","摩","Amos",9],["俄巴底亚书","俄","Obadiah",1],["约拿书","拿","Jonah",4],["弥迦书","弥","Micah",7],["那鸿书","鸿","Nahum",3],["哈巴谷书","哈","Habakkuk",3],["西番雅书","番","Zephaniah",3],["哈该书","该","Haggai",2],["撒迦利亚书","亚","Zechariah",14],["玛拉基书","玛","Malachi",4],["马太福音","太","Matthew",28],["马可福音","可","Mark",16],["路加福音","路","Luke",24],["约翰福音","约","John",21],["使徒行传","徒","Acts",28],["罗马书","罗","Romans",16],["哥林多前书","林前","1 Corinthians",16],["哥林多后书","林后","2 Corinthians",13],["加拉太书","加","Galatians",6],["以弗所书","弗","Ephesians",6],["腓立比书","腓","Philippians",4],["歌罗西书","西","Colossians",4],["帖撒罗尼迦前书","帖前","1 Thessalonians",5],["帖撒罗尼迦后书","帖后","2 Thessalonians",3],["提摩太前书","提前","1 Timothy",6],["提摩太后书","提后","2 Timothy",4],["提多书","多","Titus",3],["腓利门书","门","Philemon",1],["希伯来书","来","Hebrews",13],["雅各书","雅","James",5],["彼得前书","彼前","1 Peter",5],["彼得后书","彼后","2 Peter",3],["约翰一书","约一","1 John",5],["约翰二书","约二","2 John",1],["约翰三书","约三","3 John",1],["犹大书","犹","Jude",1],["启示录","启","Revelation",22]];
+
 const EN_SHORT={"gen":0,"ex":1,"lev":2,"num":3,"deu":4,"jos":5,"jdg":6,"rut":7,"1sam":8,"2sam":9,"1ki":10,"2ki":11,"1ch":12,"2ch":13,"ezr":14,"neh":15,"est":16,"job":17,"ps":18,"prov":19,"ecc":20,"sos":21,"isa":22,"jer":23,"lam":24,"ezek":25,"dan":26,"hos":27,"joel":28,"amos":29,"obad":30,"jonah":31,"mic":32,"nah":33,"hab":34,"zeph":35,"hag":36,"zech":37,"mal":38,"matt":39,"mark":40,"luke":41,"john":42,"acts":43,"rom":44,"1cor":45,"2cor":46,"gal":47,"eph":48,"phil":49,"col":50,"1thess":51,"2thess":52,"1tim":53,"2tim":54,"titus":55,"phlm":56,"heb":57,"jas":58,"1pet":59,"2pet":60,"1john":61,"2john":62,"3john":63,"jude":64,"rev":65};
+
 const ALIAS={};
+
 BOOKS.forEach((b,i)=>{ALIAS[b[0]]=i;ALIAS[b[1]]=i;ALIAS[b[2].toLowerCase()]=i;});
+
 for(const k in EN_SHORT)ALIAS[k]=EN_SHORT[k];
+
 ALIAS["约翰壹书"]=58;ALIAS["约翰贰书"]=59;ALIAS["约翰叁书"]=60;ALIAS["约翰书"]=42;ALIAS["约翰"]=42;ALIAS["psalm"]=18;ALIAS["约翰福音"]=42;
 
+
+
 // 全半角 + 繁简常用字 + 标点归一化（检索用，不改动显示文本）
+
 const T2S={"詩":"诗","經":"经","个":"个","為":"为","發":"发","說":"说","時":"时","來":"来","對":"对","裡":"里","後":"后","見":"见","氣":"气","龍":"龙","風":"风","雲":"云","萬":"万","與":"与","義":"义","愛":"爱","靈":"灵","寶":"宝","聖":"圣","亞":"亚","創":"创","節":"节","節":"节","紀":"纪","詩":"诗","備":"备","無":"无","東":"东","兩":"两","豐":"丰","華":"华","國":"国","個":"个","體":"体","現":"现","環":"环","燈":"灯","爐":"炉","穀":"谷","審":"审","義":"义","舊":"旧","紀":"纪","獻":"献","約":"约","處":"处","虧":"亏","靈":"灵","紀":"纪"};
+
 const FW={"０":"0","１":"1","２":"2","３":"3","４":"4","５":"5","６":"6","７":"7","８":"8","９":"9","Ａ":"A","Ｂ":"B","Ｃ":"C","Ｄ":"D","Ｅ":"E","Ｆ":"F","Ｇ":"G","Ｈ":"H","Ｉ":"I","Ｊ":"J","Ｋ":"K","Ｌ":"L","Ｍ":"M","Ｎ":"N","Ｏ":"O","Ｐ":"P","Ｑ":"Q","Ｒ":"R","Ｓ":"S","Ｔ":"T","Ｕ":"U","Ｖ":"V","Ｗ":"W","Ｘ":"X","Ｙ":"Y","Ｚ":"Z","ａ":"a","ｂ":"b","ｃ":"c","ｄ":"d","ｅ":"e","ｆ":"f","ｇ":"g","ｈ":"h","ｉ":"i","ｊ":"j","ｋ":"k","ｌ":"l","ｍ":"m","ｎ":"n","ｏ":"o","ｐ":"p","ｑ":"q","ｒ":"r","ｓ":"s","ｔ":"t","ｕ":"u","ｖ":"v","ｗ":"w","ｘ":"x","ｙ":"y","ｚ":"z","：":":","，":",","；":";","！":"!","？":"?","（":"(","）":")","　":" "};
+
 function normQ(s){
+
   s=String(s||"");
+
   let out="";
+
   for(const ch of s){ out+=FW[ch]||ch; }
+
   out=out.replace(/[，。！？；：、""''（）《》【】…—–·,.!?;:'"()\[\]{}<>~`]/g,"");
+
   out=out.replace(/[\s]+/g," ").toLowerCase();
+
   for(const k in T2S)out=out.split(k).join(T2S[k]);
+
   return out.trim();
+
 }
+
 function normVerse(t){ return normQ(t); }
+
 function cnNum(s){
+
   if(/^\d+$/.test(s))return parseInt(s,10);
+
   const dig={零:0,〇:0,一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+
   if(/^[零〇一二三四五六七八九十百]+$/.test(s)){
+
     if(s==="十")return 10;
+
     let n=0;
+
     if(s.includes("百")){const p=s.indexOf("百");n+=(p===0?1:cnNum(s.slice(0,p)))*100;s=s.slice(p+1)||"";}
+
     if(s.includes("十")){const p=s.indexOf("十");n+=(p===0?1:cnNum(s.slice(0,p)))*10;s=s.slice(p+1)||"";}
+
     if(s)n+=dig[s];
+
     return n;
+
   }
+
   return NaN;
+
 }
+
 // 解析引用：返回 {b,c,v1,v2} | {err} | null
+
 function parseRef(raw){
+
   let s=String(raw||"").trim();
+
   if(!s)return null;
+
   let out="";
+
   for(const ch of s){out+=FW[ch]||ch;}
+
   s=out.replace(/\s+/g,"").toLowerCase();
+
   for(const k in T2S)s=s.split(k).join(T2S[k]);
+
   s=s.replace(/[，。！？；：、""''（）《》【】…—–·]+$/,"");
+
   if(!s)return null;
+
   if(/[-–—~至到][0-9０-９一二三四五六七八九十百零〇]+[：:]/.test(s))return{err:"暂不支持跨章范围（如 诗23:5-24:1），请分别检索两章"};
+
   const NUM="[0-9０-９一二三四五六七八九十百零〇]+";
+
   const m=s.match(new RegExp("^("+Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join("|")+")(第)?("+NUM+")(篇|章)?[：:]*(?:第)?("+NUM+")?(?:第?[节篇章])?([-–—~至到](?:第)?("+NUM+")(?:第?[节篇章])?)?$"));
+
   if(!m){
+
     const m2=s.match(new RegExp("^("+Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join("|")+")(第)?("+NUM+")(篇|章)?$"));
+
     if(m2){const b=ALIAS[m2[1]];if(b==null)return{err:"未找到书卷「"+m2[1]+"」，试试：诗23:1 或 诗篇 23:1"};return checkRef({b,c:cnNum(m2[3]),v1:0,v2:0});}
+
     return null;
+
   }
+
   if(/[-–—~至到][0-9０-９一二三四五六七八九十百零〇]+[：:]/.test(s))return{err:"暂不支持跨章范围（如 诗23:5-24:1），请分别检索两章"};
+
   const b=ALIAS[m[1]];
+
   if(b==null)return{err:"未找到书卷「"+m[1]+"」，试试：诗23:1 或 诗篇 23:1"};
+
   const c=cnNum(m[3]);
+
   if(m[5]){const v1=cnNum(m[5]);let v2=0;
+
     if(m[6]){v2=cnNum(m[7]);
+
       if(v2<v1)return{err:"起节大于止节（如 诗23:5-2），请输入如 诗23:1-3"};
+
     }
+
     return checkRef({b,c,v1,v2});
+
   }
+
   return checkRef({b,c,v1:0,v2:0});
+
 }
+
 // 越界/无效引用校验（对照索引）
+
 function checkRef(r){
+
   const maxC=BOOKS[r.b][3];
+
   if(r.c>maxC)return{err:"「"+bookName(r.b)+"」共 "+maxC+" 章，"+r.c+" 章不存在（示例：诗23:1 或 创1:1）"};
+
   if(r.v1>0){
+
     const vs=(VIDX||vidx()).vc[r.b+":"+r.c]||[];
+
     const maxV=vs.length?vs[vs.length-1]:0;
+
     if(r.v1>maxV)return{err:"「"+bookName(r.b)+" "+r.c+" 章」共 "+maxV+" 节，"+r.v1+" 节不存在（示例：诗23:1）"};
+
   }
+
   return r;
+
 }
+
 // 懒建经文索引（首次检索时构建一次，避免重复转换）
+
 let VIDX=null;
+
 function vidx(){
+
   if(VIDX)return VIDX;
+
   VIDX={list:[],vc:{}};
+
   for(const [ref,text] of VERSES){
+
     const m=ref.match(/^(.+?)(\d+):(\d+)$/);
+
     if(!m)continue;
+
     const b=ALIAS[m[1]];
+
     if(b==null)continue;
+
     const c=parseInt(m[2],10),v=parseInt(m[3],10);
+
     VIDX.list.push({b,c,v,ref,norm:normVerse(text)});
+
     const k=b+":"+c;(VIDX.vc[k]=VIDX.vc[k]||[]).push(v);
+
   }
+
   return VIDX;
+
 }
+
 function bookName(b){return BOOKS[b][0];}
+
 function activateVerseTab(){
+
   TAB="verse";
+
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==="verse"));
+
 }
+
 function showVerseError(msg){
+
   activateVerseTab();
+
   $('#grid').style.display='none';$('#detail').style.display='none';$('#verses').style.display='block';
+
   $('#verses').innerHTML=`<h2>经文检索</h2><div class="hint">${esc(msg)}<br>示例：诗23:1（单节）、诗篇 23（整章）、诗23:1-3（多节）、牧者 缺乏（全文）</div>`;
+
 }
+
 function buildRefHits(r){
+
   const byRef={};for(const [ref,t] of VERSES)byRef[ref]=t;
+
   vHits=[];
+
   for(const it of vidx().list){
+
     if(it.b!==r.b||it.c!==r.c)continue;
+
     if(r.v1===0||(it.v>=r.v1&&it.v<=(r.v2||r.v1)))vHits.push([it.ref,byRef[it.ref]||""]);
+
   }
+
 }
+
 function buildTextHits(q){
+
   vHits=[];
+
   const words=normQ(q).split(/\s+/).filter(Boolean);
+
   if(words.length===0){vHits=null;return;} // 纯标点/空白
+
   for(const it of vidx().list){
+
     if(words.every(w=>it.norm.includes(w)))vHits.push([it.ref,VERSES.find(x=>x[0]===it.ref)?.[1]||""]);
+
   }
+
 }
+
 function refLabel(r){
+
   const base=bookName(r.b)+" "+r.c;
+
   return r.v1===0?base:(r.v2?base+":"+r.v1+"-"+r.v2:base+":"+r.v1);
+
 }
+
 function bookOf(ref){return ref.replace(/\d+:\d+$/, '');}
+
 let vHits=[], vShown=0, vKey='', vExpanded=new Set(), vMode='text';
+
 function toggleBook(btn){
+
   const g=btn.closest('.bookgroup'); const bk=g.getAttribute('data-book');
+
   const rest=+g.getAttribute('data-rest');
+
   if(vExpanded.has(bk)){
+
     vExpanded.delete(bk);
+
     g.querySelectorAll('.vhidden').forEach(e=>e.style.display='none');
+
     btn.textContent='展开本卷其余 '+rest+' 处';
+
   }else{
+
     vExpanded.add(bk);
+
     g.querySelectorAll('.vhidden').forEach(e=>e.style.display='block');
+
     btn.textContent='收起';
+
   }
+
 }
+
 function renderVerseBody(sliced){
+
   const groups={}, order=[];
+
   for(const h of sliced){const bk=bookOf(h[0]);if(!groups[bk]){groups[bk]=[];order.push(bk);}groups[bk].push(h);}
+
   let body='';
+
   for(const bk of order){
+
     const arr=groups[bk]; const over=arr.length>5; const open=vExpanded.has(bk);
+
     body+=`<div class="bookgroup" data-book="${bk}" data-rest="${over?arr.length-5:0}">`;
+
     body+=`<div class="bookhead">${bk} <span class="cnt">（本卷共 ${arr.length} 处）</span></div>`;
+
     arr.forEach((h,i)=>{
+
       const hide=over&&!open&&i>=5?' vhidden':'';
+
       body+=`<div class="verses-hit${hide}"><span class="r">${h[0]}</span> ${h[1]}</div>`;
+
     });
+
     if(over) body+=`<div class="btnwrap"><button class="copy" style="float:none" onclick="toggleBook(this)">${open?'收起':'展开本卷其余 '+(arr.length-5)+' 处'}</button></div>`;
+
     body+='</div>';
+
   }
+
   return body;
+
 }
+
 const V_PAGE=100;
+
 function searchVerses(rawQuery, more){
+
   $('#grid').style.display='none';$('#detail').style.display='none';$('#verses').style.display='block';
+
   if(!more){
+
     vKey=rawQuery; vShown=0; vHits=[]; vExpanded=new Set();
+
     const ref=parseRef(rawQuery);
+
     if(ref&&ref.err){showVerseError(ref.err);return;}
+
     if(ref){buildRefHits(ref);vMode="ref";}
+
     else{buildTextHits(rawQuery);vMode="text";if(vHits===null){showVerseError("请输入经文关键词或章节引用（如：诗23:1、诗篇 23、牧者 缺乏）");return;}}
+
   }
+
   vShown=Math.min(vShown+V_PAGE, vHits.length);
+
   const total=vHits.length;
+
   const label=vMode==="ref"?refLabel(parseRef(vKey)||{b:0,c:0,v1:0,v2:0}):vKey;
+
   let html=`<h2>经文检索：${esc(label)} <small style="color:#85837C">共 ${total} 处，已显示 ${vShown} 处</small></h2>`;
+
   if(total===0){
+
     html+='<div class="hint">无命中。可试章节引用（如 诗23:1）或缩短关键词（如：牧者）</div>';
+
     $('#verses').innerHTML=html;return;
+
   }
+
   const body=renderVerseBody(vHits.slice(0,vShown));
+
   html+=body;
+
   if(vShown<total){
+
     html+=`<div style="text-align:center;margin:18px 0"><button class="copy" style="float:none" id="moreBtn">加载更多（还有 ${total-vShown} 处）</button></div>`;
+
   }else if(total>V_PAGE){
+
     html+=`<div class="hint">已显示全部 ${total} 处</div>`;
+
   }else if(total>50&&vMode==="text"){
+
     html+=`<div class="hint">结果较多时，可用空格分隔多个关键词精确缩小（如：爱 永远）</div>`;
+
   }
+
   $('#verses').innerHTML=html;
+
   const mb=document.getElementById('moreBtn');
+
   if(mb) mb.onclick=()=>searchVerses(vKey,true);
+
 }
+
 function doSearch(){
+
   if(TAB==='compose')return;
+
   const raw=$('#q').value.trim();
+
   if(!raw){
+
     if(TAB==='verse'){$('#verses').innerHTML='';vHits=[];}
+
     else renderGrid(DATA?itemData(TAB):[]);
+
     return;
+
   }
+
   const ref=parseRef(raw);
+
   if(ref&&!ref.err){if(TAB!=='verse')activateVerseTab();searchVerses(raw,false);return;} // 引用直达（任意页签）
+
   if(TAB==='verse'){searchVerses(raw,false);return;}
+
   const k=norm(raw);
+
   const items=DATA?itemData(TAB):[];
+
   if(!k){renderGrid(items);return;}
+
   const scored=items.map(it=>({it,s:matchScore(it,k)})).filter(x=>x.s<9).sort((a,b)=>a.s-b.s);
+
   renderGrid(scored.map(x=>x.it));
+
   if(!scored.length&&$('#q').value){searchVerses(raw,false);}
+
 }
+
 document.querySelectorAll('.tabs button').forEach(b=>{
+
   b.onclick=()=>{
+
     document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+
     b.classList.add('on');TAB=b.dataset.tab;
+
     $('#detail').style.display='none';$('#verses').style.display='none';
+
     const c=document.getElementById('compose');
+
     if(TAB==='compose'){c.style.display='block';$('#grid').style.display='none';return;}
+
     c.style.display='none';
+
     $('#grid').style.display='grid';
+
     $('#detail').style.display='none';$('#verses').style.display='none';$('#verses').innerHTML='';
+
     doSearch();
+
   };
+
 });
 
+
+
 // ===== 二、Suno 专用复制 =====
+
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
 const LYRIC_KEYS={verse1:1,verse2:1,verse3:1,verse4:1,chorus:1,bridge:1,'pre-chorus':1,'post-chorus':1,'final-chorus':1,intro:1,outro:1,interlude:1};
+
 const LAB_CN={verse1:'主歌 1',verse2:'主歌 2',verse3:'主歌 3',verse4:'主歌 4',chorus:'副歌','pre-chorus':'预副歌','post-chorus':'副歌后段','final-chorus':'最终副歌',bridge:'桥段',intro:'前奏',outro:'尾声',interlude:'间奏'};
+
 const SUNO_TAG={'主歌 1':'[Verse 1]','主歌 2':'[Verse 2]','主歌 3':'[Verse 3]','主歌 4':'[Verse 4]','主歌':'[Verse]','副歌':'[Chorus]','预副歌':'[Pre-Chorus]','副歌后段':'[Post-Chorus]','最终副歌':'[Final Chorus]','桥段':'[Bridge]','前奏':'[Intro]','尾声':'[Outro]','间奏':'[Interlude]'};
+
 // 仅取歌词段落（排除参考依据/说明）
+
 function lyricSections(vEl){
+
   const labOf=s=>{const l=s.querySelector('.lab');return l?l.textContent.trim():'';};
+
   return [...vEl.querySelectorAll('.section')].filter(s=>{
+
     const t=labOf(s);
+
     if(t==='参考依据')return false;
+
     return !!LYRIC_KEYS[Object.keys(LAB_CN).find(k=>LAB_CN[k]===t)] || /^(主歌|副歌|桥段|预副歌|副歌后段|最终副歌|前奏|尾声|间奏)/.test(t);
+
   }).map(s=>({label:labOf(s),text:s.querySelector('.txt')?s.querySelector('.txt').textContent:''}));
+
 }
+
 function plainLyrics(vEl){
+
   const secs=lyricSections(vEl);
+
   const head=[vEl.querySelector('h3'),vEl.querySelector('.title')].map(e=>e?e.textContent.trim():'').filter(Boolean);
+
   return [...head,...secs.flatMap(s=>[s.label,s.text])].filter(Boolean).join('\n');
+
 }
+
 function sunoLyrics(vEl){
+
   const secs=lyricSections(vEl);
+
   const parts=[];
+
   for(const s of secs){
+
     let tag=SUNO_TAG[s.label]||'';
+
     let body=s.text.replace(/\s+$/,'');
+
     if(tag&&!/^\[/.test(body))parts.push(tag+'\n'+body);
+
     else if(tag)parts.push(body); // 已有方括号，不重复加
+
     else parts.push(body); // 未知段落不丢正文
+
     parts.push('');
+
   }
+
   return parts.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+
 }
+
 function copyWithFallback(text,btn,ok,restore){
+
   const fallback=()=>{
+
     const box=document.createElement('div');
+
     box.style.cssText='margin-top:10px';
+
     box.innerHTML='<div class="hint" style="text-align:left">浏览器限制自动复制，请手动选择复制：</div>';
+
     const ta=document.createElement('textarea');
+
     ta.value=text;ta.style.cssText='width:100%;min-height:120px;background:rgba(255,255,255,.06);color:#F2EFE8;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px;font-family:"YageLatin","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;font-size:13px';
+
     ta.onfocus=()=>{ta.select();};
+
     box.appendChild(ta);btn.closest('.version').appendChild(box);
+
     btn.style.display='none';
+
   };
+
   if(navigator.clipboard&&navigator.clipboard.writeText){
+
     navigator.clipboard.writeText(text).then(()=>{btn.textContent=ok;setTimeout(()=>{btn.textContent=restore;},2000);}).catch(fallback);
+
   }else fallback();
+
 }
+
 function renderVersions(list, material){
+
   const out=document.getElementById('cOut');
+
   out.innerHTML = `<div class="hint">参考素材：${(material||[]).join('、')||'—'}</div>` + (list||[]).map((v,i)=>{
+
     const ly=Object.entries(v.lyrics||{}).filter(([k,t])=>t&&String(t).trim()).map(([k,t])=>`<div class="section"><div class="lab">${LAB_CN[k]||k}</div><div class="txt">${esc(t)}</div></div>`).join('');
+
     const anchors=(v.anchors||[]).map(a=>`<div class="anchor"><b>${a.type||'经文'}</b>｜${a.ref}：${a.usage||''}${a.text?' <span style="color:#85837C">（'+esc(String(a.text)).slice(0,60)+'）</span>':''}</div>`).join('');
+
     const tech=(v.techniques||[]).map(t=>`<span class="tech">${esc(t)}</span>`).join('');
+
     return `<div class="version"><div class="vbtns">
+
       <button class="copy" onclick="copySong(this)">复制整首</button>
+
       <button class="copy suno" onclick="copyToSuno(this)">复制至 Suno</button>
+
       </div>
+
       <h3>${esc(v.label||('版本 '+(i+1)))}</h3><div class="title">${esc(v.title||'')}</div>
+
       ${ly}${anchors?`<div class="section"><div class="lab">参考依据</div>${anchors}</div>`:''}
+
       ${tech?`<div style="margin-top:8px">${tech}</div>`:''}
+
       ${v.rationale?`<div class="rat">取舍说明：${esc(v.rationale)}</div>`:''}
+
       ${v.singability?`<div class="rat">演唱提示：${esc(v.singability)}</div>`:''}</div>`;
+
   }).join('');
+
 }
+
 function copySong(btn){
+
   const v=btn.closest('.version');
+
   const text=plainLyrics(v);
+
   if(!text.trim()){alert('该版本暂无可复制的歌词');return;}
+
   copyWithFallback(text,btn,'已复制','复制整首');
+
 }
+
 function copyToSuno(btn){
+
   const v=btn.closest('.version');
+
   const text=sunoLyrics(v);
+
   if(!text.trim()){alert('该版本暂无可复制的歌词');return;}
+
   copyWithFallback(text,btn,'已复制（Suno 格式）','复制至 Suno');
+
 }
+
 async function runCompose(){
+
   const theme=document.getElementById('cTheme').value.trim();
+
   const seed=document.getElementById('cSeed').value.trim();
+
   const lang=document.getElementById('cLang').value;
+
   const btn=document.getElementById('cBtn'), out=document.getElementById('cOut');
+
   if(!theme&&!seed){alert('请填写主题或已有歌词');return;}
+
   btn.disabled=true;btn.textContent='生成中…（约 30-60 秒）';out.innerHTML='';
+
   try{
+
     const r=await fetch('/api/compose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme,seedLines:seed,lang})});
+
     const txt=await r.text();
+
     let d;try{d=JSON.parse(txt);}catch(e){d={error:'服务返回非 JSON（HTTP '+r.status+'）：请确认已部署 worker.js 且 /api/compose 路由生效'};}
+
     if(!r.ok||!d.versions){out.innerHTML=`<div class="hint">${esc(d.error||'生成失败')}</div>`;return;}
+
     renderVersions(d.versions, d.material);
+
   }catch(e){out.innerHTML='<div class="hint">网络错误：'+esc(e)+'</div>';}
+
   finally{btn.disabled=false;btn.textContent='生成 5 版歌词';}
+
 }
+
 // 交互模式（用户指定）：输入/删除过程一律不自动搜索，只认「搜索」按钮与 Enter。
+
 // 仅作输入法状态跟踪，Enter 时若仍在组字则交给输入法确认，下一次 Enter 才真正搜索。
+
 let composing=false;
+
 $('#q').addEventListener('compositionstart',()=>{composing=true;});
+
 $('#q').addEventListener('compositionend',()=>{composing=false;});
+
 $('#q').addEventListener('keydown',(e)=>{
+
   if(e.key!=='Enter')return;
+
   if(composing||e.isComposing){composing=false;return;}
+
   e.preventDefault();doSearch();
+
 });
+
 (async()=>{
+
   try{
+
     const r=await fetch('/api/pack');
+
     DATA=await r.json();
+
     $('#loading').style.display='none';
+
     $('#grid').style.display='grid';
+
     renderGrid(DATA.themes);
+
   }catch(e){
+
     $('#loading').textContent='数据加载失败：'+e+'（请确认 Worker 的 /api/pack 已部署且 D1 已导入 seed.sql）';
+
   }
+
 })();
+
 </script>
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33c3d2185b914130b5889e6718adef51","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
+
 </html>
+
