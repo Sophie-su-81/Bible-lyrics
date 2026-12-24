@@ -1,3 +1,7 @@
+## 2026-12-24 · 分享预览
+
+仅新增 HTML 静态 Open Graph、Twitter Card 和 image_src 元数据；新增同源 1200×630 JPEG 与 600×600 方形 JPEG。正文、功能、数据库和 API 不变。发布后检查 HTML 原始响应和两个图片地址；如需撤销，反向提交本次变更，不强推。
+
 # 经文检索与上下文阅读 · 雅歌伙伴 V1.1
 
 2026-12-19 · [正式站](https://bible.dailylight.space/) · 生产分支 `main`
