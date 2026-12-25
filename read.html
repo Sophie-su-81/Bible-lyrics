@@ -74,7 +74,7 @@ function read(ref){
  center();requestAnimationFrame(center);document.fonts.ready.then(center)
 }
 function route(){read(new URLSearchParams(location.search).get('ref')||'')}
-el('back').onclick=()=>{if(history.length>1)history.back();else location.href='https://dailylight.space/'}
+el('back').onclick=()=>{if(history.length>1)history.back();else location.href='https://word.dailylight.space/'}
 el('locate').onclick=center
 onresize=center
 history.scrollRestoration='manual';route();onpageshow=center
