@@ -1,8 +1,8 @@
-# 暂停公开服务 · 2026-12-26
+# 国际站恢复运行 · 2026-12-27
 
-按项目所有者决定，圣经经文歌词知识库暂停对外运行。保留本仓库的原始源码、历史、数据模型与部署说明；不要删除原始内容。公开首页、阅读页、搜索 API 及原发布域名/Workers 预览入口停用；其他站点的入口与「阅读上下文」按钮移除。
+按项目所有者最新确认，圣经经文歌词知识库在国际站恢复使用： https://bible.dailylight.space/ 。本仓库解除归档，保留原始源码、历史、数据库和部署说明；恢复既有 Cloudflare 静态 Worker bible-lyrics 的独立域名及 bible-kb-api 的 /api/* 路由，不迁移或重建数据库。
 
-重新上线前须取得所有者明确确认，核实适用备案、专项许可以及平台条件，检查源码和依赖、数据与隐私、测试环境和发布范围。恢复 Cloudflare Worker bible-lyrics 与 bible-kb-api 的所需域名/路由，重新核验访问与链接；不得自动恢复公开入口。每日亮光现为 https://word.dailylight.space/，雅歌品牌主页为 https://dailylight.space/。
+国际站与境内站分别管理：本项目仅属于 dailylight.space 国际站。境内 yage.group 不部署本知识库、不增加相关跳转；不改变既定国内部署筛选规则。国际站工具导航 https://tool.dailylight.space/ 收录此入口。每日亮光为 https://dailylight.space/（word.dailylight.space 兼容），品牌主页为 https://home.dailylight.space/。
 
 ---
 
