@@ -1,3 +1,5 @@
+> 2026-12-30 · [雅歌网页字体 YAGE-WEB-FONT-001](AGENTS.md) · 交接必读。新增文字使用分包字库，中文中的英文和数字按 Source Sans 3 独立取字重。详见[共享规范](https://github.com/Sophie-su-81/SKILL-ai-ecosystem/blob/main/knowledge/YAGE-WEB-FONT-001.md)。本次仅同步文档和审核要求。
+
 # 国际站恢复运行 · 2026-12-27
 
 按项目所有者最新确认，圣经经文歌词知识库在国际站恢复使用： https://bible.dailylight.space/ 。本仓库解除归档，保留原始源码、历史、数据库和部署说明；恢复既有 Cloudflare 静态 Worker bible-lyrics 的独立域名及 bible-kb-api 的 /api/* 路由，不迁移或重建数据库。
