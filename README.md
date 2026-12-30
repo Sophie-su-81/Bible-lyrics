@@ -1,4 +1,4 @@
-> 2026-12-30 · [雅歌网页字体 YAGE-WEB-FONT-001](AGENTS.md) · 交接必读。新增文字使用分包字库，中文中的英文和数字按 Source Sans 3 独立取字重。详见[共享规范](https://github.com/Sophie-su-81/SKILL-ai-ecosystem/blob/main/knowledge/YAGE-WEB-FONT-001.md)。本次仅同步文档和审核要求。
+> [网页字体 v1.1 · YAGE-WEB-FONT-001](AGENTS.md) · 中文中的英文和叙事数字默认 Source Sans 3 Medium Italic 500。独立英文长文、日期与时长 400 正体，功能导航、操作按钮、积分和价格 600 正体。2026-12-30 确认，优先于下方历史记录。
 
 # 国际站恢复运行 · 2026-12-27
 
